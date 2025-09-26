@@ -117,11 +117,16 @@ const CrisisMap: React.FC<CrisisMapProps> = ({ lang }) => {
       <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-200">{UI_STRINGS.map[lang]}</h2>
       
       <div className="relative w-full h-64 bg-gray-300 dark:bg-gray-700 rounded-lg shadow-inner overflow-hidden mb-6">
-        <img 
-          src="https://picsum.photos/seed/pondicherrymap/600/400" 
-          alt="Map of Pondicherry" 
+      <iframe
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          scrolling="no"
+          marginHeight={0}
+          marginWidth={0}
+          src="https://www.openstreetmap.org/export/embed.html?bbox=79.7734%2C11.8972%2C79.8514%2C11.9546&layer=mapnik"
           className="w-full h-full object-cover"
-        />
+        ></iframe>
         
         <div className="absolute top-2 left-2 flex items-center bg-black/50 text-white text-xs font-bold px-2 py-1 rounded-full z-10">
             <span className="relative flex h-2 w-2 mr-2">

@@ -1,7 +1,7 @@
 
-import React from 'react';
-import { Language, AlertLevel, AlertType } from '../types';
-import { ALERTS_DATA } from '../constants';
+import React, { useState, useEffect } from 'react';
+import { Language, AlertLevel, AlertType, Alert } from '../types';
+import { fetchIMDAlerts } from '../services/api';
 import { CycloneIcon, WavesIcon, SunIcon } from './Icons';
 
 interface AlertsProps {
@@ -41,9 +41,42 @@ const alertTypeIcons: { [key in AlertType]: React.ElementType } = {
 };
 
 const Alerts: React.FC<AlertsProps> = ({ lang }) => {
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const getAlerts = async () => {
+      setLoading(true);
+      const fetchedAlerts = await fetchIMDAlerts();
+      setAlerts(fetchedAlerts);
+      setLoading(false);
+    };
+
+    getAlerts();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        {[...Array(3)].map((_, index) => (
+          <div key={index} className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg shadow-sm animate-pulse">
+            <div className="flex items-start">
+              <div className="w-8 h-8 mr-4 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+              <div className="flex-1">
+                <div className="h-5 bg-gray-300 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
+                <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+                <div className="h-3 bg-gray-300 dark:bg-gray-700 rounded w-1/2 mt-2"></div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
-      {ALERTS_DATA.map((alert, index) => {
+      {alerts.map((alert, index) => {
         const styles = getAlertStyles(alert.level);
         const Icon = alertTypeIcons[alert.alertType];
         return (
