@@ -1,0 +1,5 @@
+{
+  "name": "PondyShield - Disaster Safety & Alert App",
+  "description": "A web application that provides real-time alerts, safety guidance, and community coordination during severe weather events in Pondicherry.",
+  "requestFramePermissions": []
+}
